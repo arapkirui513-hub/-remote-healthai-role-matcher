@@ -104,15 +104,27 @@ collect → clean → classify → filter → score → summarize → export →
 
 ## Screenshots
 
-_Add screenshots here later._
+### Pipeline Terminal Output
 
-Recommended screenshots:
-- Google Sheets dashboard
-- Telegram notifications
-- Pipeline terminal output
-- CSV previews
-- Workflow diagram
+![Pipeline Terminal Output](screenshots/pipeline-terminal-output.png)
 
+---
+
+### Google Sheets Export
+
+![Google Sheets Export](screenshots/google-sheets-export.png)
+
+---
+
+### Telegram Alert
+
+![Telegram Alert](screenshots/telegram-alert.png)
+
+---
+
+### Top Priority CSV Preview
+
+![Top Priority CSV](screenshots/top-priority-csv.png)
 ---
 
 ## How to Run Locally
