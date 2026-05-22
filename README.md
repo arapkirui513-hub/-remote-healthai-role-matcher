@@ -8,7 +8,7 @@
 
 Remote HealthAI Role Matcher is a Python-based workflow automation system that continuously identifies, scores, and surfaces the most relevant remote healthcare AI job opportunities from multiple sources.
 
-The system goes beyond a traditional job scraper — it functions as an operational intelligence pipeline that collects raw job postings, classifies them for domain relevance, applies multi-factor fit scoring, and delivers structured, prioritised outputs via CSV exports, Google Sheets, and real-time Telegram notifications.
+The system goes beyond a traditional job scraper, it functions as an operational intelligence pipeline that collects raw job postings, classifies them for domain relevance, applies multi-factor fit scoring, and delivers structured, prioritised outputs via CSV exports, Google Sheets, and real-time Telegram notifications.
 
 Designed to support both active job-seekers and portfolio demonstration, this project reflects the kind of end-to-end systems thinking required in healthcare AI operations and product roles.
 
