@@ -1,152 +1,125 @@
-# 🏥 Remote HealthAI Role Matcher
+# Remote HealthAI Role Matcher
 
-> **Rule-Based Decision-Support Pipeline for Remote Healthcare AI Opportunities**
+**A Python automation pipeline that finds, scores, and prioritizes remote healthcare AI, clinical workflow, product, and data roles.**
 
----
+This project turns a noisy remote job search into a structured decision workflow. It collects jobs from multiple remote job sources, standardizes the listings, scores them against a healthcare AI/product systems profile, exports recruiter-readable CSVs and syncs priority views to Google Sheets for structured daily review.
 
-## Overview
+## Why This Matters
 
-Remote HealthAI Role Matcher is a Python-based workflow automation pipeline that discovers, classifies, prioritises, and delivers remote healthcare AI job opportunities.
+Remote healthcare AI roles are spread across many job boards and are difficult to compare manually. Relevant roles may use different language: clinical operations, workflow automation, AI product, data analytics, EHR systems, implementation, or digital health.
 
-The project collects job listings from three remote job platforms, classifies them into domain-specific role categories, applies transparent rule-based relevance scoring, and progressively transforms raw job listings into structured decision outputs for human review.
+This project solves that by creating a repeatable pipeline that:
 
-Rather than functioning as a traditional job scraper, the pipeline combines multi-source data collection, deterministic processing, progressive prioritisation, and workflow automation through CSV exports, Google Sheets synchronisation, and Telegram notifications.
+- monitors multiple remote job sources
+- identifies roles aligned with healthcare, AI, clinical workflow, product, data, and remote work
+- ranks opportunities by fit and freshness
+- separates urgent applications from lower-priority listings
+- produces clear CSV and Google Sheets outputs for daily review
 
-Designed as both a personal workflow and a portfolio project, it demonstrates transparent decision-support, structured information processing, and end-to-end workflow automation.
+For recruiters and hiring teams, the project demonstrates practical workflow automation, data processing, product thinking, and domain-specific prioritization in healthcare AI operations.
 
----
+## What It Does
 
-## Problem
-
-The remote healthcare AI job market is fragmented across multiple platforms, noisy with irrelevant postings, and fast-moving. Manually searching multiple job boards is time-consuming, repetitive, and difficult to prioritise across healthcare operations, workflow systems, AI product, clinical informatics, and data-focused roles.
-
-There is no single structured source of truth for professionals targeting the intersection of:
-
-- Healthcare
-- Artificial Intelligence
-- Clinical Systems
-- Workflow Automation
-- Product Management
-- Remote Work
-
----
-
-## Solution
-
-This project automates the complete opportunity discovery workflow.
-
-The pipeline:
-
-- Collects opportunities from three remote job platforms
-- Cleans and standardises job listings
-- Classifies roles into domain-specific categories
-- Applies rule-based relevance scoring
-- Progressively prioritises opportunities for review
-- Generates structured decision outputs
-- Synchronises results with Google Sheets
-- Delivers Telegram notifications for high-priority opportunities
-
----
-
-## Workflow
+The pipeline performs the full job-intelligence workflow:
 
 ```text
-Collect
-    ↓
-Clean
-    ↓
-Classify
-    ↓
-Score
-    ↓
-Prioritise
-    ↓
-Generate Decision Outputs
-    ↓
-Export
-    ↓
-Notify
+collect -> clean -> classify -> score -> prioritize -> summarize -> export
 ```
 
-| Stage | Description |
-|--------|-------------|
-| Collect | Collects job listings from Remote OK, Remotive, and We Work Remotely |
-| Clean | Standardises and deduplicates collected listings |
-| Classify | Assigns each listing to a domain-specific role category using deterministic pattern matching |
-| Score | Applies rule-based relevance scoring using predefined keyword rules |
-| Prioritise | Progressively narrows opportunities into actionable datasets |
-| Generate Decision Outputs | Produces scored, shortlisted, application-ready, and top-priority datasets |
-| Export | Writes structured CSV outputs and synchronises data with Google Sheets |
-| Notify | Sends Telegram notifications for high-priority opportunities |
+| Stage | What Happens |
+|---|---|
+| Collect | Pulls remote job listings from several public sources |
+| Clean | Normalizes titles, companies, descriptions, dates, locations, and URLs |
+| Classify | Groups roles into product, data/analytics, AI/ML, workflow/operations, healthcare systems, or general remote roles |
+| Score | Applies weighted fit scoring for healthcare AI, clinical workflow, product, data, and remote relevance |
+| Prioritize | Creates shortlists, application-ready lists, and top-priority roles |
+| Summarize | Generates source-level and company-level summary files |
+| Export | Writes CSV outputs and syncs selected views to Google Sheets |
 
----
+## Job Sources
 
-## Relevance Scoring
+The scraper currently collects from:
 
-The pipeline uses transparent rule-based relevance scoring built on two keyword tiers.
+- Remote OK
+- Remotive
+- We Work Remotely
+- Himalayas
+- Jobicy
+- RemoteJobs.org
 
-| Keyword Tier | Example Keywords | Contribution |
-|--------------|------------------|-------------:|
-| General | healthcare, clinical, product | +5 |
-| High-Value | workflow, EHR, EMR | Additional +5 |
+Each source has a different data format. The scraper converts them into one shared structure before scoring:
 
-Scores are capped at **100**, making every prioritisation decision deterministic, transparent, and reproducible.
+```text
+title, company, source, location, description, posted_date, url
+```
 
----
+## Scoring Logic
 
-## Features
+The scoring system is tuned for roles at the intersection of:
 
-### Collection
+- healthcare and clinical systems
+- AI, machine learning, analytics, and data
+- clinical workflow and operations
+- product management and product systems
+- remote-friendly work
 
-- Three-source opportunity aggregation
-- Automated data collection
-- Structured data normalisation
+It gives extra weight to roles that combine multiple target areas, such as healthcare plus AI, healthcare plus workflow, or healthcare plus product. It also accounts for posting freshness and applies penalties for signals such as hybrid, onsite, or in-office requirements.
 
-### Processing
+The result is a practical ranking system that surfaces roles worth acting on first rather than simply listing every scraped job.
 
-- Role classification
-- Rule-based relevance scoring
-- Progressive opportunity prioritisation
+## Key Outputs
 
-### Automation
+| File | Purpose |
+|---|---|
+| `remote_jobs_multisource_scored.csv` | Full processed dataset with scores and classifications |
+| `remote_jobs_multisource_shortlist.csv` | Roles meeting the shortlist score threshold |
+| `remote_jobs_apply_today.csv` | Strong-fit roles that should be reviewed quickly |
+| `remote_jobs_top_priority.csv` | Highest-priority opportunities for immediate action |
+| `source_count_summary.csv` | Count of jobs by source |
+| `company_intelligence_summary.csv` | Count of jobs by company |
 
-- CSV dataset generation
-- Google Sheets synchronisation
-- Telegram notifications
+Selected CSVs are also exported into Google Sheets tabs:
 
-### Reporting
+- Top Priority
+- Apply Today
+- Shortlist
+- Source Summary
+- Company Intelligence
 
-- Source summary reporting
-- Company summary reporting
+## Pipeline Results
 
----
+The pipeline processes live job listings from multiple remote sources and generates:
+
+- Scored job listings
+- Prioritized shortlists
+- Application-ready job queues
+- Top-priority recommendations
+- Source summary reports
+- Company intelligence summaries
+
+Because the pipeline operates on live job data, the number of jobs processed changes with each execution.
+
+## Project Structure
+
+| File or Folder | Role |
+|---|---|
+| `scraper.py` | Main scraping, classification, scoring, CSV export, and pipeline orchestration script |
+| `export_to_sheets.py` | Reads selected CSVs and updates Google Sheets worksheets |
+| `requirements.txt` | Python dependencies |
+| `.github/workflows/python-app.yml` | GitHub Actions syntax check for the Python scraper |
+| `screenshots/` | Visual evidence of terminal output, Google Sheets export, and generated CSV outputs. |
+| `*.csv` | Generated pipeline outputs |
 
 ## Tech Stack
 
-| Layer | Technology |
-|--------|------------|
-| Language | Python 3.x |
-| Scraping | Requests + BeautifulSoup4 |
-| Data Processing | Pandas |
-| Google Sheets | gspread |
-| Notifications | Telegram Bot API |
-| Automation | Windows Task Scheduler |
-| Environment | Conda / Anaconda |
-
----
-
-## Output Files
-
-| File | Purpose |
-|------|---------|
-| `remote_jobs_multisource_scored.csv` | Full scored opportunity dataset |
-| `remote_jobs_multisource_shortlist.csv` | Shortlisted opportunities |
-| `remote_jobs_apply_today.csv` | Application-ready opportunities |
-| `remote_jobs_top_priority.csv` | Highest-priority opportunities |
-| `source_count_summary.csv` | Source-level reporting |
-| `company_intelligence_summary.csv` | Company-level reporting |
-
----
+| Layer | Tools |
+|---|---|
+| Language | Python 3.11 |
+| Scraping | `requests`, `BeautifulSoup4` |
+| Data Processing | `pandas` |
+| Google Sheets | `gspread`, `google-auth` |
+| Automation | Script-based workflow, suitable for scheduled runs |
+| CI | GitHub Actions |
 
 ## Screenshots
 
@@ -154,108 +127,92 @@ Scores are capped at **100**, making every prioritisation decision deterministic
 
 ![Pipeline Terminal Output](screenshots/pipeline-terminal-output.png)
 
----
-
-### Google Sheets Synchronisation
+### Google Sheets Export
 
 ![Google Sheets Export](screenshots/google-sheets-export.png)
-
----
-
-### Telegram Notification
-
-![Telegram Alert](screenshots/telegram-alert.png)
-
----
 
 ### Top Priority Dataset
 
 ![Top Priority CSV](screenshots/top-priority-csv.png)
 
----
-
 ## How to Run Locally
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/arapkirui513-hub/remote-healthai-role-matcher.git
 cd remote-healthai-role-matcher
 ```
 
-### 2. Create and activate the Conda environment
+### 2. Create a Python Environment
+
+Using `venv`:
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+Or using Conda:
 
 ```bash
 conda create -n healthai-matcher python=3.11
 conda activate healthai-matcher
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+### 4. Configure Integrations
 
-Create a `.env` file:
+For Google Sheets export, place a valid service account credential file in the project root:
 
-```env
-TELEGRAM_BOT_TOKEN=your_token
-TELEGRAM_CHAT_ID=your_chat_id
-GOOGLE_SHEETS_ID=your_sheet_id
+```text
+google_credentials.json
 ```
 
-### 5. Run the collection pipeline
+The exporter opens or creates a spreadsheet named:
+
+```text
+Remote Role Finder
+```
+
+### 5. Run the Pipeline
 
 ```bash
 python scraper.py
 ```
 
-### 6. Export results to Google Sheets
+The main script scrapes jobs, scores and prioritizes opportunities, writes CSV outputs, and exports selected files to Google Sheets.
 
-```bash
-python export_to_sheets.py
-```
+You can also run integrations separately:
 
-### 7. Send Telegram notifications
-
-```bash
-python send_telegram.py
-```
-
----
-
-## Portfolio Value
+## What This Demonstrates
 
 This project demonstrates:
 
-- Workflow automation
-- Rule-based decision-support
-- Structured data processing
-- Information pipeline design
-- Progressive opportunity prioritisation
-- Automation and integrations
-- Product and systems thinking
+- multi-source data collection
+- data cleaning and CSV generation
+- domain-specific scoring logic
+- prioritization of healthcare AI opportunities
+- Google Sheets integration for operational review
+- end-to-end pipeline automation
+- product and systems thinking
 
-It reflects an end-to-end approach to designing transparent workflows that reduce manual effort while preserving human decision-making.
-
----
+It is designed as a portfolio project for healthcare AI operations, product systems, clinical workflow automation, and data workflow roles.
 
 ## Future Improvements
 
-- Configurable relevance scoring rules
-- NLP-assisted role summarisation
-- Additional healthcare AI job sources
-- Salary extraction and normalisation
-- Historical opportunity tracking
-- Multi-user workflow support
-- Browser-based dashboard
-
----
+- Move credentials fully into environment variables
+- Add stronger cross-source duplicate detection
+- Add historical tracking of companies and repeated postings
+- Add salary extraction and normalization
+- Add dashboard views for trends and application status
+- Add tests for scoring, parsing, and source adapters
 
 ## Author
 
-**Kevin Kirui**
-
-Healthcare AI Product Systems Specialist focused on workflow intelligence, clinical operations, structured information systems, and AI-assisted healthcare workflows.
+Built by Kevin Kirui, Healthcare Workflow & AI Systems Designer building AI-assisted systems that turn fragmented healthcare data into structured operational insight.
