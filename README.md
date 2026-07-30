@@ -18,6 +18,15 @@ This project solves that by creating a repeatable pipeline that:
 
 For recruiters and hiring teams, the project demonstrates practical workflow automation, data processing, product thinking, and domain-specific prioritization in healthcare AI operations.
 
+## Features
+
+- Aggregates remote healthcare, health-tech, and AI job opportunities from multiple sources
+- Scores roles using healthcare AI relevance criteria
+- Produces ranked shortlists and application-ready recommendations
+- Exports results automatically to Google Sheets
+- Fault-tolerant multi-source scraping with automatic HTTP retry logic
+- Modular pipeline architecture for maintainability and extension
+
 ## What It Does
 
 The pipeline performs the full job-intelligence workflow:
@@ -212,6 +221,10 @@ It is designed as a portfolio project for healthcare AI operations, product syst
 - Add salary extraction and normalization
 - Add dashboard views for trends and application status
 - Add tests for scoring, parsing, and source adapters
+
+## Reliability
+
+The scraper uses a shared HTTP session with configurable retry logic and exponential backoff. Individual source failures are isolated so one unavailable job board does not interrupt the overall pipeline.
 
 ## Author
 
