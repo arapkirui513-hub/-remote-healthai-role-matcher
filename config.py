@@ -1,6 +1,40 @@
 HEADERS = {
-    "User-Agent": "Mozilla/5.0"
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/138.0.0.0 Safari/537.36"
+    )
 }
+
+# ----------------------------
+# Networking configuration
+# ----------------------------
+
+REQUEST_TIMEOUT = 20
+MAX_RETRIES = 3
+BACKOFF_FACTOR = 2
+
+# ----------------------------
+# Output configuration
+# ----------------------------
+
+TOP_PRIORITY_LIMIT = 30
+
+# ----------------------------
+# Search configuration
+# ----------------------------
+
+SOURCE_SEARCH_TERMS = [
+    "healthcare ai",
+    "clinical ai",
+    "medical data",
+    "healthcare product",
+    "healthcare operations",
+]
+
+# ----------------------------
+# Scoring dictionaries
+# ----------------------------
 
 HEALTHCARE_TERMS = {
     "healthcare": 8,
