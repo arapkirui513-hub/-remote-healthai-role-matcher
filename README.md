@@ -215,4 +215,10 @@ It is designed as a portfolio project for healthcare AI operations, product syst
 
 ## Author
 
-Built by Kevin Kirui, Healthcare Workflow & AI Systems Designer building AI-assisted systems that turn fragmented healthcare data into structured operational insight.
+**Kevin Kirui**
+
+Healthcare Workflow & AI Systems Designer focused on building AI-assisted systems that transform fragmented healthcare workflows and operational data into structured, actionable intelligence.
+
+- LinkedIn: https://www.linkedin.com/in/kevin-kirui-ba9593275/
+- Portfolio: https://kevin-kirui.vercel.app/
+- Email: kiruikevin388@gmail.com
