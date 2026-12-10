@@ -230,8 +230,8 @@ The scraper uses a shared HTTP session with configurable retry logic and exponen
 
 **Kevin Kirui**
 
-Healthcare Workflow & AI Systems Designer focused on building AI-assisted systems that transform fragmented healthcare workflows and operational data into structured, actionable intelligence.
+Healthcare AI Product Systems Specialist. I build backend systems, data pipelines and AI workflows for healthcare operations.
 
 - LinkedIn: https://www.linkedin.com/in/kevin-kirui-ba9593275/
 - Portfolio: https://kevin-kirui.vercel.app/
-- Email: kiruikevin388@gmail.com
+- Email: arapkirui513@gmail.com
